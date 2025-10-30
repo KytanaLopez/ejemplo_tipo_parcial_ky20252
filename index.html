@@ -27,13 +27,9 @@
   <!-- Main CSS File -->
   <link href="assets/css/main.css" rel="stylesheet">
 
-  <!-- =======================================================
-  * Template Name: CoreBiz
-  * Template URL: https://bootstrapmade.com/corebiz-bootstrap-business-template/
-  * Updated: Aug 30 2025 with Bootstrap v5.3.8
-  * Author: BootstrapMade.com
-  * License: https://bootstrapmade.com/license/
-  ======================================================== -->
+  <link rel="stylesheet" href="view/css/style.css">
+
+ 
 </head>
 
 <body class="index-page">
@@ -98,12 +94,74 @@
             <div class="content">
               <h2>Sistema para administrar empleados en la empresa Drapps</h2>
 
-              <button type="button" class="btn btn-primary">Agregar Empleado (Con un div Oculto)</button>
+              <button type="button" class="btn btn-primary" onclick="crearEmpleado();">Agregar Empleado (Con un div Oculto)</button>
 
               <button type="button" class="btn btn-success">Buscar Empleado (Con modal)</button>
 
 
-              <table class="table table-hover">
+              <div class="container" id="divAgregarEmpleado">
+                 <h4>Agregar Empleados: Drapps</h2>
+
+                   <form id="formEmpleado">
+    <div class="mb-3 mt-3">
+      <label for="ccF">CC:</label>
+      <input type="number" class="form-control" id="cc" placeholder="CC Empleado" name="ccPHP">
+    </div>
+    <div class="mb-3">
+      <label for="nya">Nombres y Apellidos:</label>
+      <input type="text" class="form-control" id="nombresyApellidos" placeholder="Nombres y Apellidos" name="nombresyApellidosPHP">
+    </div>
+
+    <div class="mb-3">
+      <label for="dir">Dirección:</label>
+      <input type="text" class="form-control" id="direccion" placeholder="Dirección" name="direccionPHP">
+    </div>
+
+    <div class="mb-3">
+      <label for="emailf">Email:</label>
+      <input type="email" class="form-control" id="email" placeholder="Email" name="emailPHP">
+    </div>
+
+     <div class="mb-3">
+      <label for="telefonof">Teléfono:</label>
+      <input type="number" class="form-control" id="telefono" placeholder="Teléfono" name="telefonoPHP">
+    </div>
+
+    <div class="mb-3">
+      <label for="sueldof">Sueldo:</label>
+      <input type="number" class="form-control" id="sueldoBase" placeholder="Sueldo" name="sueldoBasePHP">
+    </div>
+
+    <div class="mb-3">
+      <label for="tipoEf">Tipo Empleado:</label>
+    <select name="tipoEmpleadoPHP" id="tipoEmpleado">
+      
+      <option value="Fijo">Fijo</option>
+      <option value="Contrato">Contrato</option>
+    </select>
+     </div>
+
+      <div class="mb-3">
+      <label for="tipoBf">Tipo Bonificación:</label>
+    <select name="tipoBonificacionPHP" id="tipoBonificacion">
+      
+      <option value="A">A</option>
+      <option value="B">B</option>
+      <option value="C">C</option>
+
+    </select>
+     </div>
+
+
+   
+    <button type="submit" class="btn btn-primary" onclick="agregarEmpleado();">Agregar Empleado</button>
+  </form>
+
+                
+              </div>
+
+
+              <table class="table table-hover" id="tablaEmpleados">
     <thead>
       <tr>
         <th>No.</th>
@@ -493,6 +551,13 @@
     <div></div>
     <div></div>
   </div>
+
+
+  <!-- Vendor JS Controlador -->
+
+<script src="model/Empleado.js"></script>
+  <script src="controller/main.js"></script>
+
 
   <!-- Vendor JS Files -->
   <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
